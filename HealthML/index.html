@@ -1,113 +1,824 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ML for Health</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
-:root{--bg:#f6f5fb;--sf:#fff;--tx:#1b1830;--mu:#5d5a78;--bd:#dcd8ee;--v:#6d3df0;--t:#0b8f83;--cd:#ece9fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0b1a;--sf:#16132b;--tx:#ebe9fa;--mu:#a29ec4;--bd:#2a2549;--v:#9b7bff;--t:#2dd4bf;--cd:#1f1b3a}}
-:root[data-theme="dark"]{--bg:#0d0b1a;--sf:#16132b;--tx:#ebe9fa;--mu:#a29ec4;--bd:#2a2549;--v:#9b7bff;--t:#2dd4bf;--cd:#1f1b3a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:28px 18px 56px}
-.mark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--v),var(--t));color:#fff;font:800 17px "JetBrains Mono",monospace}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:14px 0 8px;font-weight:800}
-.sub{color:var(--mu);max-width:62ch;margin:0 0 20px}
-.bar{height:10px;border-radius:99px;background:var(--cd);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--t));transition:width .3s}
-.meta{font:12px "JetBrains Mono",monospace;color:var(--mu);margin:8px 0 22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 26px}
-.stack div{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:13.5px}
-.stack b{display:block;font-size:13px;color:var(--v)}
-details{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--v);border-radius:12px;margin:0 0 12px}
-summary{cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:baseline;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:focus-visible,input:focus-visible{outline:2px solid var(--t);outline-offset:2px}
-.n{font:600 13px "JetBrains Mono",monospace;color:var(--v)}
-.tt{font-weight:600;flex:1}
-.wh,.ct{font:12px "JetBrains Mono",monospace;color:var(--mu);white-space:nowrap}
-.bd{padding:0 16px 16px}
-.pl{background:var(--cd);border-radius:10px;padding:10px 12px;font-size:14.5px;margin:0 0 12px}
-.g{margin:0 0 10px;font-weight:600}
-ul{list-style:none;margin:0 0 12px;padding:0}
-li{margin:0 0 6px}
-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px}
-input[type=checkbox]{margin-top:5px;accent-color:var(--v);width:16px;height:16px;flex:none}
-.rs{font-size:13.5px;color:var(--mu);margin:0 0 12px}
-.pj{border:1px solid var(--t);border-radius:10px;padding:12px}
-.pj h4{margin:0 0 4px;font-size:15px;color:var(--t)}
-.pj p{margin:0 0 8px;font-size:14.5px}
-.note{font-size:13.5px;color:var(--mu);margin:22px 0 0;border-top:1px solid var(--bd);padding-top:14px}
-code{font-family:"JetBrains Mono",monospace;font-size:.9em}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Health ML</title>
+    <style>
+        :root {
+            --bg: #fafaf7;
+            --sf: #fff;
+            --tx: #1c1c1a;
+            --mu: #6b6b66;
+            --bd: #e3e3dc;
+            --ac: #2f6f5e;
+            --e: #2e8b57;
+            --m: #b7791f;
+            --h: #c2410c;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #161715;
+                --sf: #1f201e;
+                --tx: #ecece6;
+                --mu: #9a9a92;
+                --bd: #34352f;
+                --ac: #5fb59d;
+                --e: #5fc78a;
+                --m: #e0b45a;
+                --h: #f08a5d
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #161715;
+            --sf: #1f201e;
+            --tx: #ecece6;
+            --mu: #9a9a92;
+            --bd: #34352f;
+            --ac: #5fb59d;
+            --e: #5fc78a;
+            --m: #e0b45a;
+            --h: #f08a5d
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 24px 16px 72px
+        }
+
+        h1 {
+            font: 700 28px/1.2 Georgia, serif;
+            margin: 0 0 4px
+        }
+
+        h2 {
+            font: 600 18px Georgia, serif;
+            margin: 0
+        }
+
+        h3 {
+            font-size: 12px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--mu);
+            margin: 14px 0 4px
+        }
+
+        .mu {
+            color: var(--mu);
+            font-size: 13px
+        }
+
+        nav {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin: 16px 0;
+            padding-bottom: 4px
+        }
+
+        .tb {
+            white-space: nowrap;
+            padding: 7px 14px;
+            border-radius: 99px
+        }
+
+        .tb.on {
+            background: var(--ac);
+            color: var(--bg);
+            border-color: var(--ac)
+        }
+
+        .card, details {
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            margin: 12px 0
+        }
+
+        .card {
+            padding: 16px
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 14px 16px;
+            list-style: none
+        }
+
+        summary::-webkit-details-marker {
+            display: none
+        }
+
+        .body {
+            padding: 0 16px 14px
+        }
+
+        .hd {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--bd);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--ac)
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .stats div {
+            flex: 1;
+            min-width: 110px
+        }
+
+        .stats b {
+            display: block;
+            font-size: 22px
+        }
+
+        .nb {
+            margin: 0 0 10px;
+            padding: 10px 12px;
+            border-left: 3px solid var(--ac);
+            background: var(--bg);
+            border-radius: 0 8px 8px 0;
+            font-size: 13.5px
+        }
+
+        label {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            padding: 3px 0;
+            font-size: 14px
+        }
+
+        label.d {
+            color: var(--mu);
+            text-decoration: line-through
+        }
+
+        input[type=checkbox] {
+            accent-color: var(--ac);
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            flex: none
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 0;
+            border-top: 1px solid var(--bd);
+            flex-wrap: wrap
+        }
+
+        .row .t {
+            flex: 1;
+            min-width: 170px;
+            text-transform: capitalize
+        }
+
+        .row a {
+            color: var(--tx);
+            text-decoration: none;
+            font-weight: 500
+        }
+
+        .row a:hover {
+            color: var(--ac);
+            text-decoration: underline
+        }
+
+        .done .t a {
+            color: var(--mu);
+            text-decoration: line-through
+        }
+
+        .b, .tag {
+            font-size: 11px;
+            padding: 1px 7px;
+            border-radius: 99px;
+            border: 1px solid currentColor
+        }
+
+        .tag {
+            color: var(--mu)
+        }
+
+        .E {
+            color: var(--e)
+        }
+
+        .M {
+            color: var(--m)
+        }
+
+        .H {
+            color: var(--h)
+        }
+
+        .rr {
+            display: flex;
+            gap: 3px;
+            font-size: 11px;
+            color: var(--mu)
+        }
+
+        .rr label {
+            padding: 0;
+            font-size: 11px
+        }
+
+        .pj {
+            background: var(--bg);
+            border: 1px solid var(--ac);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 14px
+        }
+
+        input[type=url], input[type=text], input[type=date], input[type=number], select, textarea {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            background: var(--sf);
+            color: var(--tx);
+            font: inherit;
+            margin-top: 8px
+        }
+
+        button {
+            padding: 5px 11px;
+            border: 1px solid var(--bd);
+            background: var(--bg);
+            color: var(--tx);
+            border-radius: 6px;
+            cursor: pointer;
+            font: inherit
+        }
+
+        button:hover {
+            border-color: var(--ac)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0 10px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            display: block;
+            overflow-x: auto
+        }
+
+        td, th {
+            padding: 6px 8px;
+            text-align: left;
+            border-top: 1px solid var(--bd);
+            vertical-align: top
+        }
+
+        ul {
+            margin: 6px 0 0;
+            padding-left: 20px
+        }
+
+        li {
+            margin: 3px 0
+        }
+
+        .warn {
+            color: var(--h)
+        }
+    </style>
 </head>
 <body>
 <main>
-<span class="mark" aria-hidden="true">AO</span>
-<h1>Python ML for Health: from first tests to a PhD-ready toolkit</h1>
-<p class="sub">Nine phases for a second-year computer science student graduating in 2028. Everything is Python and PyTorch. The goal is one open-source evaluation toolkit for clinical AI, built up from small projects, plus the evidence trail a PhD or Global Talent application needs.</p>
-<div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100"><i id="ob"></i></div>
-<div class="meta"><span id="ot">0 of 0 done</span><span>Nov 2026 to Sep 2028 and beyond</span></div>
-<div class="stack">
-<div><b>Foundation</b>Python, DSA, statistics</div>
-<div><b>Core</b>Classical ML, PyTorch</div>
-<div><b>Domain</b>Imaging, clinical data</div>
-<div><b>Differentiator</b>Evaluation and assurance</div>
-</div>
-<div id="ph"></div>
-<p class="note">Left out on purpose: Java, Kafka, Spark, distributed-systems builds, agent frameworks (LangChain and similar), cloud infrastructure and SaaS-style projects. Add them back only if you pivot toward data engineering or applied LLM product work. Dates are targets, so slide them if a term gets heavy. Global Talent decisions rest on independent recognition, not on finishing a checklist, so treat the evidence file as the real deliverable and check current Home Office and endorsing-body guidance before relying on any plan.</p>
+    <h1>ML, Evaluation &amp; RAG Engineering Roadmap</h1>
+    <div class="mu">Python &amp; SQL &middot; statistics &middot; classical ML &middot; PyTorch &middot; NLP &amp;
+        transformers &middot; RAG &middot; evaluation &amp; assurance &middot; evidence trail &middot; Jan 2027 onward
+    </div>
+    <nav id="nv"></nav>
+    <div id="v"></div>
 </main>
 <script>
-var K="ao-ml-health-v1";
-var P=[
-{t:"Python, data and DSA",w:"Nov 2026 to Jan 2027",g:"Write clean, tested Python and solve interview-style problems fluently.",pl:"Before models come tools: a language you can bend and habits that keep your work correct.",
-l:["Python fundamentals: typing, dataclasses, generators, virtual environments","NumPy broadcasting and pandas (groupby, joins, time series)","pytest, ruff, pre-commit and GitHub Actions CI","DSA in Python: arrays, hashing, heaps, graphs, dynamic programming","60 timed LeetCode problems in Python, with a log","SQL fundamentals: SELECT, joins, GROUP BY, window functions, CTEs, indexes (SQLite or PostgreSQL)","Engineering habits: Git branching, Pydantic and type hints, Docker basics, a reproducible pyproject.toml"],
-r:"Python Crash Course, pandas docs, CLRS 4th ed. (selected chapters), NeetCode 150, SQLBolt, the Mode SQL tutorial",
-pn:"clean-it: a tested data-cleaning CLI",pd:"Reads messy CSVs, validates a schema, loads clean rows into SQLite and reports issues with SQL queries. Aim for 90% test coverage, a CI badge and a clear README on GitHub."},
-{t:"Maths and statistics",w:"Jan to Mar 2027",g:"Reason about uncertainty instead of just fitting models.",pl:"Statistics tells you whether a result is real or luck. Linear algebra and calculus are how models actually learn.",
-l:["Linear algebra: vectors, matrices, SVD, eigendecomposition","Calculus and the chain rule (the engine behind backprop)","Probability, Bayes’ rule, distributions, maximum likelihood","Confidence intervals, hypothesis tests, bootstrap, permutation tests","Multiple testing, effect sizes, statistical power"],
-r:"Mathematics for Machine Learning (Deisenroth), All of Statistics (Wasserman), 3Blue1Brown linear algebra, StatQuest",
-pn:"statlab: statistics from scratch",pd:"Implement bootstrap intervals, permutation tests, calibration curves and a DeLong AUC comparison in NumPy, checked against SciPy. This is the seed of your evaluation toolkit."},
-{t:"Classical ML",w:"Mar to May 2027",g:"Build honest baselines and catch leakage before it catches you.",pl:"Most real ML is careful baselines and careful validation. Fancy models come second.",
-l:["scikit-learn pipelines, cross-validation, regularisation","Gradient boosting with XGBoost or LightGBM","Leakage, patient-level splits and temporal splits","Metrics: AUROC, precision-recall, calibration, decision-curve analysis","Experiment tracking and data versioning with MLflow, Weights &amp; Biases and DVC"],
-r:"An Introduction to Statistical Learning (Python edition), Andrew Ng’s Machine Learning Specialization, scikit-learn user guide",
-pn:"risk-baseline: a clinical risk model with a leakage audit",pd:"Use a public tabular dataset such as the MIMIC-IV demo or UCI heart disease. Build the cohort and features in SQL (CTEs and window functions), not only pandas. Ship a model card and a one-page note listing every leakage risk you checked."},
-{t:"Deep learning in PyTorch",w:"Jun to Aug 2027",g:"Build and train networks you understand down to the gradient.",pl:"A neural network is a stack of simple functions whose settings are nudged by calculus until it gets things right.",
-l:["Tensors, autograd, nn.Module, DataLoader, mixed precision","Backprop by hand; MLP, CNN and ResNet","Optimisers, schedulers, regularisation, debugging training runs","Attention and transformer basics","GPU habits on Colab or Kaggle: seeds, checkpoints, reproducibility","Hugging Face Transformers and Datasets; fine-tune a small pretrained model with LoRA or QLoRA (fits in 8 GB)","Quantisation basics and memory budgeting for an 8 GB GPU"],
-r:"Karpathy’s Neural Networks: Zero to Hero, fast.ai Practical Deep Learning, Dive into Deep Learning, Stanford CS231n",
-pn:"microgradient: an autograd engine plus a CNN",pd:"Write a tiny autograd library from scratch, then train a CNN in PyTorch on MedMNIST and check your engine against PyTorch on a small task."},
-{t:"Medical imaging and clinical data",w:"Sep to Dec 2027",g:"Handle real health data responsibly and train imaging models that mean something.",pl:"Health data is messy and private. The skill is using it properly and knowing what the labels really represent.",
-l:["MONAI, DICOM and NIfTI; U-Net segmentation","Transfer learning and self-supervised pretraining","EHR basics: OMOP, FHIR, coding systems, MIMIC","Information governance: de-identification, data use agreements, credentialed access","Read 10 clinical-ML papers and write a one-paragraph critique of each","Clinical SQL: cohort definitions, time-windowed features, reading query plans on large tables","Clinical NLP and vision-language models: de-identified notes, medical VLMs, and why they hallucinate","Surgical video datasets (Cholec80, EndoVis): instrument and anatomy segmentation, phase recognition"],
-r:"MIT 6.S897 Machine Learning for Healthcare, MONAI tutorials, PhysioNet (credentialing and ethics training required for MIMIC)",
-pn:"cxr-audit: a chest X-ray classifier with a subgroup report",pd:"Train on a public chest X-ray dataset. Report performance by age, sex and acquisition site, and include a gallery of failure cases."},
-{t:"Trustworthy ML: evaluation and assurance",w:"Jan to Apr 2028",g:"Turn your earlier projects into one reusable open-source toolkit.",pl:"Anyone can say a model is 95% accurate. This phase shows when it fails, for whom, and whether it can be trusted.",
-l:["Subgroup and fairness analysis, calibration, uncertainty (conformal prediction, ensembles)","Distribution shift, drift monitoring and robustness tests","Adversarial robustness and ML security basics","Explainability with sanity checks (saliency can mislead)","Reporting standards: TRIPOD+AI, CONSORT-AI, model cards, and how MHRA and NICE assess clinical AI","LLM evaluation: golden datasets, LLM-as-judge and its biases, regression testing, groundedness and hallucination checks","Security and privacy: prompt injection, PII redaction, guardrails for clinical settings"],
-r:"Fairlearn, MAPIE and Captum docs, Adversarial Robustness Toolbox, MHRA guidance on software and AI as a medical device",
-pn:"Flagship: clinical-eval, a pip-installable evaluation toolkit",pd:"Combine statlab, risk-baseline and cxr-audit into one package: subgroup metrics, calibration, shift tests, an auto-generated model-card report and a small module for testing LLM outputs (groundedness, regression suites). Add docs, CI, a PyPI release, a benchmark against existing tools and a tutorial notebook on public data."},
-{t:"Research and visibility",w:"May to Sep 2028",g:"Turn your work into output that other people can find, check and use.",pl:"Work only counts for a PhD or Global Talent if independent people can see it and rely on it.",
-l:["Reproduce one published paper and write it up","Write a workshop paper (ML4H, NeurIPS or MICCAI workshops) with a supervisor","Post to arXiv; archive code with a DOI on Zenodo","Give two or three talks: society, meetup, department seminar","Open issues and pull requests on Fairlearn, MONAI or similar projects"],
-r:"Papers With Code, arXiv, Zenodo, the ML Reproducibility Challenge",
-pn:"Final-year project: clinical-eval with a real collaborator",pd:"Ask a supervisor early which clinical collaborator or dataset is feasible. Aim for a result you could submit to a workshop."},
-{t:"PhD and the evidence file",w:"2028 onwards, started in Phase 1",g:"Secure a PhD place and keep a running record of your impact.",pl:"Assessors and supervisors both ask the same thing: what did you build, who used it, and who can vouch for it?",
-l:["Shortlist 8 to 10 supervisors working on safe or evaluated health AI (UK and abroad)","Email each with a concrete project idea and your toolkit link","Draft a research proposal and get it read by two people","Keep a dated log of stars, downloads, citations, talks and invitations","Build a list of senior referees who have seen your work first-hand"],
-r:"FindAPhD, UKRI doctoral training listings, Google Scholar alerts",
-pn:"evidence-file: a living document",pd:"A dated log of every output and who used it. Update it monthly from Phase 1 so nothing has to be reconstructed later."},{t:"Surgical robotics layer",w:"Light start Jun 2027, deepen from 2028",g:"Add the action and safety side without losing your evidence base.",pl:"Perception tells a robot what it sees. Control and safety decide whether it may act. This layer teaches the second half.",l:["Rigid-body transformations, forward and inverse kinematics, Jacobians (Modern Robotics)","Feedback control basics: PID, stability, state-space models","Optimisation: convex, constrained and gradient-based methods","Surgical domain: watch recorded procedures, learn anatomy and workflow from a clinician, shadow if you can","Medical device safety: ISO 14971 risk management, IEC 62304 software lifecycle, ISO 13485 quality systems, MHRA device rules","From 2028 or with a supervisor: C++, ROS 2, MoveIt 2, Gazebo","Research questions to test: shared autonomy, virtual fixtures, intention prediction, safety verification of learned controllers"],r:"Modern Robotics (Lynch and Park, free book and Coursera course), Robotics Toolbox for Python, Boyd and Vandenberghe Convex Optimization, MHRA and BSI device guidance",pn:"surgi-safe: a simulated safety layer for instrument motion",pd:"Using public instrument-tracking data and a simple simulated arm, predict instrument motion and apply a safety constraint (a virtual fixture) that blocks unsafe commands. Evaluate it with your clinical-eval methods: failure cases, uncertainty and robustness. Simulation and retrospective data only."}
-];
-var S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-function cb(id,tx){return '<li><label><input type="checkbox" data-id="'+id+'"'+(S[id]?' checked':'')+'><span>'+tx+'</span></label></li>'}
-document.getElementById("ph").innerHTML=P.map(function(p,i){
-return '<details'+(i===0?' open':'')+'><summary><span class="n">'+(i+1)+'</span><span class="tt">'+p.t+'</span><span class="wh">'+p.w+'</span><span class="ct" data-c="'+i+'"></span></summary><div class="bd"><p class="g">'+p.g+'</p><p class="pl"><b>In plain English:</b> '+p.pl+'</p><ul>'+p.l.map(function(x,j){return cb(i+"-"+j,x)}).join("")+'</ul><p class="rs"><b>Resources:</b> '+p.r+'</p><div class="pj"><h4>Mini project: '+p.pn+'</h4><p>'+p.pd+'</p><ul>'+cb(i+"-p","Project shipped and on GitHub")+'</ul></div></div></details>'}).join("");
-function up(){var all=document.querySelectorAll("input[data-id]"),d=0;
-P.forEach(function(p,i){var c=document.querySelectorAll('input[data-id^="'+i+'-"]'),k=0;c.forEach(function(x){if(x.checked)k++});document.querySelector('[data-c="'+i+'"]').textContent=k+"/"+c.length});
-all.forEach(function(x){if(x.checked)d++});
-document.getElementById("ob").style.width=(all.length?100*d/all.length:0)+"%";
-document.getElementById("ot").textContent=d+" of "+all.length+" done"}
-document.addEventListener("change",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(id){S[id]=e.target.checked;sv();up()}});
-up();
+    const K = "ml-roadmap-v2";
+    // Problem format: SRC|slug-or-id|DIFF[|Title]  (pipe-separated, so titles may contain spaces)
+    const D = [
+        {
+            n: "0. Python, SQL & engineering habits", w: "Jan 2027 (Weeks 1–3)",
+            r: ["!NumPy shapes, strides, broadcasting, vectorisation vs loops; pandas/Polars groupby, joins, nulls & dtype hygiene",
+                "!SQL: inner/left/anti joins, GROUP BY/HAVING, window functions (ROW_NUMBER, LAG/LEAD, rolling frames), CTEs, EXPLAIN / query plans (SQLite/PostgreSQL)",
+                "!Reproducible Python environments, pytest fixtures/parametrisation, ruff linting/formatting, strict type hints, Pydantic schemas, pre-commit, GitHub Actions CI, pyproject.toml",
+                "~Resources: Python for Data Analysis (McKinney), SQLBolt, Mode SQL tutorial, MIT Missing Semester, Polars user guide"],
+            p: ["L|two-sum|E", "L|valid-parentheses|E", "L|binary-search|E", "L|valid-anagram|E", "L|contains-duplicate|E", "H|ctci-ransom-note|E", "L|group-anagrams|M", "L|top-k-frequent-elements|M"]
+        },
+        {
+            n: "1. Hashing, windows & prefix structures", w: "Jan–Feb 2027 (Weeks 3–5)",
+            r: ["!Asymptotic time/space analysis for training, inference, and top-K retrieval cost (CLRS Ch 2–3)",
+                "!Hash maps/sets, fixed & variable sliding windows, 1D/2D prefix sums & difference arrays (CLRS Ch 10–11): deduplication, sliding context windows, time-bucketed features",
+                "~NeetCode 150 pattern lists as the problem bank; track invariant maintenance on every window shrink/expand"],
+            p: ["L|longest-consecutive-sequence|M", "L|subarray-sum-equals-k|M", "L|longest-substring-without-repeating-characters|M", "L|minimum-window-substring|H", "L|min-stack|M", "L|daily-temperatures|M", "L|lru-cache|M", "L|product-of-array-except-self|M", "L|maximum-subarray|M", "L|3sum|M", "L|container-with-most-water|M", "L|permutation-in-string|M", "L|sliding-window-maximum|H", "L|subarray-product-less-than-k|M", "C|313B|E|Ilya and Queries", "C|279B|M|Books"]
+        },
+        {
+            n: "2. Heaps, sorting & top-K selection", w: "Feb 2027 (Weeks 5–7)",
+            r: ["!Binary heaps & priority queues (CLRS Ch 6): streaming top-K neighbours, k-way merge, beam/candidate queues, running quantiles",
+                "!Quicksort partitions, Hoare/Lomuto invariants & quickselect (CLRS Ch 7, 9): O(n) average selection, percentiles/IQR, interval scheduling & sweep lines",
+                "~Linearity of expectation, indicator variables & randomised algorithms (CLRS Ch 5)"],
+            p: ["L|sort-colors|M", "L|kth-largest-element-in-an-array|M", "L|k-closest-points-to-origin|M", "L|merge-k-sorted-lists|H", "L|find-median-from-data-stream|H", "L|task-scheduler|M", "L|merge-intervals|M", "L|meeting-rooms-ii|M", "L|random-pick-with-weight|M", "L|top-k-frequent-words|M", "H|find-the-running-median|H", "H|jesse-and-cookies|M"]
+        },
+        {
+            n: "3. Trees, tries & binary search", w: "Mar 2027 (Weeks 8–9)",
+            r: ["!DFS/BFS tree traversals, recursion vs iterative stacks, BST invariants, lowest common ancestor, serialisation",
+                "!Tries (prefix trees) for autocomplete, dictionary/vocabulary lookup, and prefix routing; binary search on answer / monotonic predicates for threshold & capacity tuning",
+                "~Balanced-tree and index intuition: why logarithmic depth keeps lookups predictable and how search bounds require strict monotonicity"],
+            p: ["L|validate-binary-search-tree|M", "L|kth-smallest-element-in-a-bst|M", "L|lowest-common-ancestor-of-a-binary-tree|M", "L|binary-tree-level-order-traversal|M", "L|serialize-and-deserialize-binary-tree|H", "L|implement-trie-prefix-tree|M", "L|koko-eating-bananas|M", "L|capacity-to-ship-packages-within-d-days|M", "L|search-in-rotated-sorted-array|M", "L|median-of-two-sorted-arrays|H", "L|design-add-and-search-words-data-structure|M"]
+        },
+        {
+            n: "4. Dynamic programming & backtracking", w: "Mar–Apr 2027 (Weeks 9–12)",
+            r: ["!State definition, recurrence formulation, memoisation vs bottom-up tabulation & space optimisation (CLRS Ch 14): edit distance, LCS, 0/1 & unbounded knapsack, interval/partition DP",
+                "!Backtracking search trees, state restoration, symmetry breaking & constraint pruning; distinguish DP overlap from pure combinatorial search",
+                "~Greedy exchange/matroid intuition & amortised analysis (CLRS Ch 15–16)"],
+            p: ["L|climbing-stairs|E", "L|house-robber|M", "L|coin-change|M", "L|longest-increasing-subsequence|M", "L|longest-common-subsequence|M", "L|word-break|M", "L|partition-equal-subset-sum|M", "L|decode-ways|M", "L|edit-distance|M", "L|unique-paths|M", "L|subsets|M", "L|permutations|M", "L|combination-sum|M", "L|word-search|M", "L|house-robber-ii|M", "C|455A|M|Boredom", "C|189A|M|Cut Ribbon"]
+        },
+        {
+            n: "5. Graphs & DAGs", w: "Apr–May 2027 (Weeks 12–15)",
+            r: ["!Adjacency representations, BFS/DFS on directed & undirected graphs, cycle detection, Kahn's/DFS topological sort (computation/autograd graphs, DAG pipelines)",
+                "!Disjoint Set Union (path compression + union by rank), Dijkstra/0-1 BFS/Bellman-Ford shortest paths (clustering, multi-hop/GraphRAG traversal & cost bounds)",
+                "~String matching (KMP/Z-algorithm) & rolling hashes for exact span/substring grounding checks"],
+            p: ["L|number-of-islands|M", "L|max-area-of-island|M", "L|clone-graph|M", "L|course-schedule|M", "L|course-schedule-ii|M", "L|number-of-provinces|M", "L|redundant-connection|M", "L|accounts-merge|M", "L|network-delay-time|M", "L|cheapest-flights-within-k-stops|M", "L|word-ladder|H", "L|all-paths-from-source-to-target|M", "H|ctci-bfs-shortest-reach|M", "C|977E|M|Cyclic Components"]
+        }
+    ];
+    const P = [
+        {
+            n: "1. Statistics & probability",
+            w: "Jan–Feb 2027 (Weeks 1–5)",
+            note: "Tells you whether a result is real or luck. Everything later depends on it—especially when prevalence is low or multiple metrics are tested.",
+            read: ["Axioms of probability, conditional probability, law of total probability, Bayes' rule, base rates & positive/negative predictive value",
+                "Discrete & continuous distributions (Bernoulli, Binomial, Poisson, Normal, Log-normal, Beta/Dirichlet), expectation, variance, covariance, quantiles & tails",
+                "Point estimation, MLE vs MAP, bias-variance trade-off, confidence intervals, hypothesis testing, p-value pitfalls, effect sizes & statistical power",
+                "Non-parametric & resampling methods: empirical/BCa bootstrap, permutation tests, multiple-testing corrections (Bonferroni, Holm, Benjamini-Hochberg FDR)",
+                "Resources: All of Statistics (Wasserman), Think Stats (Downey), Harvard Stat 110, StatQuest"],
+            ex: ["Simulate Bayes' rule across varying base rates (0.1% to 20%) and plot how PPV collapses at low prevalence even with high sensitivity/specificity",
+                "Run Monte-Carlo simulations checking bootstrap CI nominal coverage and permutation test type-I error on skewed/heavy-tailed distributions",
+                "Simulate 20 subgroup or metric comparisons under the null, show raw false-positive inflation, and compare Holm vs Benjamini-Hochberg adjustments"],
+            t: "statlab: inference, calibration & AUC comparison library (NumPy)",
+            ms: ["Bootstrap CIs (for means, medians, ratios, and metric differences) and two-sample/paired permutation tests validated against SciPy",
+                "Multiple-testing corrections (Holm, BH) plus power and sample-size helpers for proportions and means",
+                "Unit tests covering small n, ties, constant/zero-variance arrays, NaN handling, and a clear README with CI badge"]
+        },
+        {
+            n: "2. Linear algebra, calculus & optimisation",
+            w: "Feb–Mar 2027 (Weeks 5–8)",
+            note: "The machinery behind embeddings, PCA, attention and backprop. Understanding conditioning explains why some models stall or diverge.",
+            read: ["Vectors, dot products, norms (L1, L2, Frobenius), orthogonality, projections, matrix multiplication, rank, nullspace, eigenvalues/eigenvectors & Singular Value Decomposition (SVD)",
+                "Principal Component Analysis (PCA) via eigendecomposition and SVD, low-rank matrix approximation, cosine similarity vs Euclidean distance in high dimensions",
+                "Partial derivatives, gradients, directional derivatives, Jacobians, Hessians, matrix calculus & multivariable chain rule (forward vs reverse mode)",
+                "Convexity, condition number, Lipschitz smoothness; gradient descent, stochastic/mini-batch SGD, momentum/Nesterov, AdaGrad/RMSProp, Adam/AdamW & learning-rate schedules",
+                "Resources: 3Blue1Brown Essence of Linear Algebra & Calculus, MIT 18.06 (Gilbert Strang), Mathematics for Machine Learning (Deisenroth et al.)"],
+            ex: ["Implement PCA from scratch using centred SVD and compare principal components, scores, and reconstruction error against scikit-learn",
+                "Write finite-difference (central difference) gradient and Jacobian checks and verify error scaling O(eps^2) against analytical derivatives",
+                "Compare vanilla GD, momentum, and Adam on ill-conditioned quadratic bowls and Rosenbrock/saddle surfaces across step sizes"],
+            t: "linalg-opt-lab: PCA, SVD & optimiser experiments",
+            ms: ["PCA and truncated SVD low-rank reconstruction with explained-variance and reconstruction-error curves",
+                "SGD, momentum, and Adam implemented cleanly on benchmark objectives with trajectory/loss logs and conditioning diagnostics",
+                "Concise technical note connecting SVD/subspace projections to dense embeddings and dimensionality reduction"]
+        },
+        {
+            n: "3. Classical ML & leak-free evaluation",
+            w: "Mar–May 2027 (Weeks 8–14)",
+            note: "Honest baselines first. Most real-world failures are leakage and bad splits, not weak models.",
+            read: ["Linear/logistic regression with L1/L2/ElasticNet regularisation, decision trees, bagging/random forests, gradient boosted trees (XGBoost, LightGBM, CatBoost), SVMs & k-NN; feature encoding, scaling & missingness indicators",
+                "Split design: stratified k-fold, grouped splits (patient/entity/cluster), time-series / rolling temporal splits, nested CV & strict leakage audits (target leakage, preprocessing fit on full data, timestamp bleed)",
+                "Discrimination, probability quality & clinical/decision utility: AUROC, PR-AUC (AUPRC), precision/recall/F1 at thresholds, log-loss, Brier score, Expected Calibration Error (ECE), reliability diagrams, Platt/isotonic calibration, net benefit / decision curves",
+                "Experiment tracking, data/model versioning & reproducibility: MLflow / W&B / DVC, fixed seeds, config-driven runs, error & slice analysis",
+                "Resources: An Introduction to Statistical Learning (ISLP Python), Hands-On Machine Learning (Géron), Stanford CS229, scikit-learn user guide"],
+            ex: ["Audit a tabular dataset for target leakage, train/test contamination, and temporal leakage; document every leak found and how the pipeline prevents it",
+                "Benchmark logistic regression, random forest, and gradient boosting on identical leakage-free folds with confidence intervals and error analysis",
+                "Calibrate an overconfident classifier via Platt scaling and isotonic regression; plot reliability diagrams, Brier/ECE changes, and threshold trade-offs"],
+            t: "risk-baseline: tabular model with leakage audit and model card",
+            ms: ["Reproducible SQL-to-Python pipeline with group-aware or temporal CV on a public clinical/tabular dataset (e.g., MIMIC-IV demo or UCI heart disease)",
+                "Full evaluation suite reporting AUROC, PR-AUC, Brier score, ECE, reliability curves, decision threshold analysis, and subgroup performance tables",
+                "Model card plus a one-page leakage-audit checklist detailing every potential leak checked and mitigated"]
+        },
+        {
+            n: "4. Deep learning & PyTorch",
+            w: "May–Jul 2027 (Weeks 14–21)",
+            note: "Know how networks compute gradients, train stably and fail. Debugging training dynamics saves weeks of guesswork.",
+            read: ["Tensors, views/strides, autograd computation graphs, gradient accumulation & clipping, nn.Module, Dataset/DataLoader, LR schedulers, mixed precision (fp16/bf16)",
+                "Architectures & regularisation: MLPs, 1D/2D CNNs, residual blocks (ResNet), BatchNorm/LayerNorm/GroupNorm, Dropout, weight decay, data augmentation, early stopping & checkpointing",
+                "Systematic debugging workflow: overfit a tiny batch first, inspect activation/gradient norms & dead/exploding signals, LR range test, seed sensitivity, throughput & memory profiling",
+                "Resources: Andrej Karpathy Neural Networks: Zero to Hero, fast.ai, Stanford CS231n, Dive into Deep Learning (D2L)"],
+            ex: ["Overfit a 16- to 32-row batch to near-zero loss before launching full training to verify model capacity, loss wiring, and gradients",
+                "Log per-layer gradient and activation statistics with and without residual connections and normalisation layers to observe vanishing/exploding behaviour",
+                "Profile training step time, peak memory, and loss stability across batch sizes, gradient accumulation, and fp32 vs bf16/amp"],
+            t: "microgradient: autograd engine + PyTorch training harness",
+            ms: ["Scalar or tensor autograd engine supporting core ops and backpropagation, verified numerically against PyTorch autograd gradients",
+                "Modular PyTorch training/evaluation harness with deterministic seeding, checkpointing, early stopping, metric/LR logging, and CLI/config support",
+                "Controlled ablation study (normalisation, LR schedule, weight decay/augmentation) with validation curves and written conclusions"]
+        },
+        {
+            n: "5. NLP, transformers & fine-tuning",
+            w: "Jul–Sep 2027 (Weeks 21–28)",
+            note: "From tokens to attention to adapting pretrained models cheaply. Always beat a strong classical baseline before claiming gains.",
+            read: ["Text preprocessing, subword tokenisation (BPE, WordPiece, SentencePiece), vocabulary coverage & out-of-vocabulary/domain fragmentation, bag-of-words/TF-IDF, static & contextual embeddings, cosine similarity",
+                "Self-attention, scaled dot-product attention, causal vs padding masks, multi-head attention, positional encodings (sinusoidal/RoPE), residual + LayerNorm/RMSNorm blocks, encoder/decoder/decoder-only families",
+                "Hugging Face ecosystem, parameter-efficient fine-tuning (LoRA, rank/alpha trade-offs, target modules), QLoRA / quantisation (int8/int4 NF4) for constrained GPU memory (e.g., 8 GB VRAM)",
+                "Resources: Stanford CS224N, Build a Large Language Model (From Scratch) (Raschka), Hugging Face NLP Course, Natural Language Processing with Transformers (Tunstall et al.)"],
+            ex: ["Inspect tokeniser split counts and fertility on domain/technical/clinical text vs general English and measure sequence-length impact",
+                "Trace exact tensor dimensions (batch, heads, seq_len, head_dim) and attention mask shapes through causal self-attention and multi-head projection",
+                "Fine-tune a compact pretrained model with LoRA on a text classification/extraction task and compare fairly against a tuned TF-IDF + linear/boosting baseline"],
+            t: "nano-transformer: attention implementation + LoRA text model",
+            ms: ["Clean PyTorch implementation of causal self-attention and a Transformer block with unit tests for tensor shapes, causality masks, and gradient flow",
+                "LoRA fine-tuning pipeline with reproducible evaluation metrics, learning curves, and sliced error analysis on hard/edge examples",
+                "Side-by-side benchmark and error comparison against a classical TF-IDF baseline"]
+        },
+        {
+            n: "6. Medical imaging & clinical data",
+            w: "Sep–Dec 2027 (Weeks 28–40)",
+            note: "Health data is messy, biased and governed strictly. The skill is using it properly and knowing what the labels really represent.",
+            read: ["Medical imaging formats & tooling: DICOM metadata/tags, NIfTI volumes, voxel spacing/resampling, MONAI transforms/datasets, 2D/3D U-Net segmentation (Dice/IoU) & transfer/self-supervised pretraining",
+                "Electronic Health Records (EHR) & clinical standards: OMOP CDM, FHIR concepts, ICD/SNOMED/LOINC coding systems, MIMIC structure & longitudinal encounter tables",
+                "Information governance & access: de-identification / Safe Harbor / expert determination, data use agreements (DUA), institutional/credentialed access (PhysioNet training & credentialing required for MIMIC)",
+                "Clinical SQL & time-zero discipline: patient/admission cohort definitions, index/prediction time boundaries, lookahead-free window features, EXPLAIN plans on large tables",
+                "Clinical NLP, medical vision-language models & surgical video: de-identified clinical notes, negation/uncertainty & hallucination failure modes, surgical video/instrument datasets (e.g., Cholec80, EndoVis) for segmentation & phase/workflow recognition",
+                "Resources: MIT 6.S897 / HST.956 ML for Healthcare, MONAI tutorials, PhysioNet documentation & governance guides"],
+            ex: ["Critique 10 clinical-ML papers in structured notes covering cohort bias, label noise/shortcutting, evaluation metrics, and real-world deployment readiness",
+                "Author a time-zero-safe SQL cohort and feature query with explicit lookahead prevention and verify query plan performance on realistic table sizes",
+                "Evaluate a chest X-ray model across age, sex, and acquisition/view subgroups and inspect false positives/negatives for spurious shortcuts"],
+            t: "cxr-audit: chest X-ray classifier with a subgroup report",
+            ms: ["Reproducible training/evaluation pipeline on a public chest X-ray dataset using strict patient-level train/val/test splits",
+                "Subgroup evaluation report across age, sex, and available view/site slices, paired with calibration and threshold/operating-point analysis",
+                "Curated failure-case gallery plus a concise data-governance and clinical-limitations note"]
+        },
+        {
+            n: "7. RAG, retrieval & LLM evaluation",
+            w: "Dec 2027–Feb 2028 (Weeks 40–48)",
+            note: "Build grounded systems, and measure them rigorously. Evaluation and failure analysis are the differentiator.",
+            read: ["Document parsing, chunking strategies (fixed, semantic, structural/recursive) & chunk overlap, rich metadata filtering, dense bi-encoder embeddings vs cross-encoder rerankers",
+                "Lexical search (BM25), approximate nearest neighbour indexes (HNSW, IVF/PQ), hybrid retrieval combining sparse + dense via Reciprocal Rank Fusion (RRF), and top-K reranking",
+                "Retrieval & generation metrics: Recall@K, MRR, NDCG@K, context precision/recall, faithfulness/groundedness, citation accuracy, and calibrated abstention / 'I don't know' rates",
+                "Evaluation harnesses & LLM-as-judge pitfalls: position/verbosity/self-enhancement bias, judge calibration against human labels, curated golden datasets, CI regression gates",
+                "Application & LLM security: prompt injection (direct & indirect via retrieved chunks), PII detection/redaction, output guardrails & sandboxing",
+                "Resources: Information Retrieval textbooks/courses (Manning et al.), BEIR / RAG evaluation benchmarks, vendor/library docs for BM25, vector indexes & guardrails"],
+            ex: ["Sweep chunk sizes and overlaps on a document corpus and measure impact on Recall@K, context noise, and answer accuracy",
+                "Compare BM25 alone, dense vector search alone, and hybrid retrieval + cross-encoder reranking on a shared query set with ranking metrics",
+                "Build an adversarial/unanswerable query test set and prompt-injection probe suite to verify abstention and guardrail behaviour"],
+            t: "rag-eval-lab: hybrid retrieval and groundedness evaluation",
+            ms: ["End-to-end ingestion, chunking, BM25 + dense hybrid retrieval with RRF, and cross-encoder reranking pipeline",
+                "Automated evaluation suite computing retrieval metrics (Recall@K, MRR, NDCG) and groundedness/abstention rates with confidence intervals",
+                "Golden evaluation dataset, CI regression checks, and a structured failure taxonomy (retrieval miss, bad chunk, ungrounded claim, missed refusal)"]
+        },
+        {
+            n: "8. Assurance: uncertainty, drift & subgroups",
+            w: "Feb–Apr 2028 (Weeks 48–56)",
+            note: "Show when a model fails, for whom, and whether it can be trusted. This phase is your flagship.",
+            read: ["Uncertainty quantification: split/inductive conformal prediction (prediction sets/intervals with finite-sample coverage guarantees), deep ensembles & Monte-Carlo dropout",
+                "Distribution shift detection: covariate shift, label shift & concept shift; Population Stability Index (PSI), Kolmogorov-Smirnov (KS), Wasserstein distance & Maximum Mean Discrepancy (MMD)",
+                "Subgroup, fairness & explainability checks: demographic/subgroup error & calibration disparities, saliency/attribution sanity checks (randomising weights/labels to catch visual/feature shortcuts), stress & corruption tests",
+                "Regulatory & reporting standards: TRIPOD+AI, CONSORT-AI, transparent model cards, and UK/international regulatory framing (e.g., MHRA medical device software/AI guidance & NICE evidence standards)",
+                "Adversarial & security robustness: evasion/perturbation basics; practical tooling docs for MAPIE, Fairlearn, Captum, and Adversarial Robustness Toolbox (ART)",
+                "Resources: TRIPOD+AI & CONSORT-AI statements, MHRA & NICE digital/AI guidance, MAPIE, Fairlearn & Captum documentation"],
+            ex: ["Build split conformal prediction intervals/sets and compare empirical coverage and set size on in-distribution vs shifted data",
+                "Simulate gradual and sudden covariate/concept shifts and measure drift detector detection lag against downstream accuracy/calibration degradation",
+                "Run attribution sanity checks and subgroup error audits to expose shortcut reliance and calibrate decision thresholds/abstention"],
+            t: "clinical-eval: pip-installable evaluation toolkit for clinical AI",
+            ms: ["Unified package integrating statistical/calibration/conformal helpers, subgroup & drift checks, and RAG/LLM grounding evaluation",
+                "Automated model-card / evaluation report generator, comprehensive test suite, documentation, CI workflow, and packaged release (e.g., TestPyPI/PyPI + demo notebook)",
+                "Benchmarking and comparison notes against established open-source evaluation/fairness/conformal tools"]
+        },
+        {
+            n: "9. Research, workshop paper & final-year project",
+            w: "Apr–Sep 2028 (Weeks 56–80)",
+            note: "Work only counts if independent people can find, check and use it.",
+            read: ["Primary track: safe/evaluated health or clinical ML (confirm clinical data/collaborator feasibility early with a supervisor; high-rigour RAG/evaluation assurance as structured fallback)",
+                "Reproducibility & experimental rigour: reproducing an existing paper's baseline, pinning seeds/environments, running controlled ablations with confidence intervals & negative/null results",
+                "Scientific writing & open science: structuring problem, method, experiments, limitations & ethics; arXiv preprints, Zenodo DOI code/artifact archiving, technical talks & open-source PRs",
+                "Resources: The Craft of Research (Booth et al.), Writing Science (Schimel), Papers with Code / arXiv / Zenodo reproducibility checklists"],
+            ex: ["Reproduce a published baseline method end-to-end and log every seed, preprocessing rule, hyperparameter, and environment detail until results are repeatable",
+                "Run a focused ablation with confidence intervals isolating one modelling, retrieval, or evaluation design choice",
+                "Deliver a dry-run technical talk or walkthrough and submit a well-scoped issue or PR to an open-source ML/evaluation repository"],
+            t: "capstone: end-to-end system + replication + evidence file",
+            ms: ["Complete, documented end-to-end system or evaluation study with reproducible code, uncertainty/drift/slice checks, and thorough failure analysis",
+                "Paper replication plus a workshop paper draft/submission (e.g., ML4H, NeurIPS workshops, MICCAI workshops, or relevant venue) with supervisor feedback, arXiv/preprint where appropriate, and Zenodo archive",
+                "Two or three talks/presentations and documented open-source contributions (e.g., Fairlearn, MONAI, scikit-learn, MAPIE, or related tools)"]
+        },
+        {
+            n: "10. PhD & evidence file",
+            w: "Ongoing from Jan 2027",
+            note: "Assessors and supervisors ask the same thing: what did you build, who used it, and who can vouch for it?",
+            read: ["Identifying 8–10 potential PhD supervisors/labs (UK and international) aligned with trustworthy, evaluated, or clinical ML/AI",
+                "Doctoral programmes & funding routes: FindAPhD, UKRI / CDT / university studentships, application timelines, research proposal structure & Google Scholar alerts",
+                "Immigration & endorsement awareness: verify current UK Home Office rules, university visa requirements, and any Global Talent endorsing-body criteria directly on official sites before making plans",
+                "Resources: FindAPhD, UKRI funding pages, official GOV.UK / endorsing-body guidance, university doctoral admissions pages"],
+            ex: ["Tailor concise outreach emails to shortlisted supervisors linking a concrete project/toolkit and explaining how your background fits their group",
+                "Draft a 1–2 page research proposal (problem, gap, methodology, data/evaluation plan, milestones) and incorporate feedback from two reviewers",
+                "Maintain an up-to-date referee matrix noting relationship, projects seen first-hand, and best contact timing"],
+            t: "evidence-file: a living, dated record of impact",
+            ms: ["Monthly-updated log (from Jan 2027) recording repo stars/forks, package downloads, citations, talks, workshop/paper milestones, and external feedback",
+                "Research proposal reviewed by at least two readers (academic, clinical, or technical mentors)",
+                "Confirmed list of strong referees who have directly observed your technical work and reliability"]
+        },
+        {
+            n: "11. Surgical robotics layer (optional)",
+            w: "Light start Jun 2027, deepen from 2028",
+            note: "Perception tells a robot what it sees; control and safety decide whether it may act. Keep it light until the evidence base exists.",
+            read: ["Spatial maths & kinematics: homogeneous transforms, rotation matrices/quaternions, forward & inverse kinematics, manipulator Jacobians & velocity/force mappings (Modern Robotics)",
+                "Control & constrained optimisation: PID and state-space feedback, stability, Lyapunov/barrier intuition, quadratic programming (QP) & constrained trajectory/safety filters",
+                "Medical device & software safety: risk management (ISO 14971), software lifecycle (IEC 62304), quality management (ISO 13485), and MHRA medical device regulations",
+                "Simulation & robotics stack (from 2028 or with supervisor): C++, ROS 2, MoveIt 2, Gazebo / Isaac / surgical simulation environments",
+                "Resources: Modern Robotics (Lynch & Park), ISO 14971 / IEC 62304 / MHRA medical device guidance, ROS 2 & MoveIt 2 documentation"],
+            ex: ["Review surgical/procedural recordings and structured clinical workflow notes with a clinician to understand workspace constraints, occlusion, and safety priorities",
+                "Scope one concrete research question (e.g., virtual fixtures/safety constraints, instrument motion prediction, or shared-autonomy assistance) with clear safety boundaries"],
+            t: "surgi-safe: simulated safety layer for instrument motion",
+            ms: ["Predict instrument trajectory or state on public tracking/surgical data within a simulated arm environment",
+                "Implement a constraint/virtual-fixture safety layer that filters or blocks commands violating defined workspace/safety bounds",
+                "Evaluate accuracy, constraint-violation rate, and failure modes using clinical-eval methods on simulation/retrospective data only"]
+        }
+    ];
+    const BADGE = {E: "Easy", M: "Medium", H: "Hard"}, SRC = {L: "LeetCode", H: "HackerRank", C: "Codeforces"};
+    const parse = tok => {
+        const a = tok.split("|"), s = a[0], k = a[1], d = a[2] || "M";
+        let u = "#";
+        if (s === "L") u = "https://leetcode.com/problems/" + k + "/";
+        else if (s === "H") u = "https://www.hackerrank.com/challenges/" + k + "/problem";
+        else if (s === "C") {
+            const m = k.match(/^(\d+)\/?([A-Z]\d?)$/);
+            u = m ? "https://codeforces.com/problemset/problem/" + m[1] + "/" + m[2] : "https://codeforces.com/problemset"
+        }
+        return {id: tok, src: s, diff: d, url: u, title: a[3] || k.replace(/-/g, " ")}
+    };
+    const PR = D.map(x => x.p.map(parse));
+    const today = () => new Date().toISOString().slice(0, 10);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
+    let st = {tab: "plan", done: {}, pdone: {}, rating: {}, pj: {}, open: {}, log: []};
+    try {
+        const x = JSON.parse(localStorage.getItem(K) || "{}");
+        if (x && typeof x === "object") st = Object.assign(st, x)
+    } catch (e) {
+    }
+    const save = () => {
+        try {
+            localStorage.setItem(K, JSON.stringify(st))
+        } catch (e) {
+        }
+    };
+    const dayN = d => Math.floor(new Date(d + "T00:00:00Z").getTime() / 864e5);
+
+    function chk(k, t) {
+        const c = !!st.done[k];
+        return `<label class="${c ? "d" : ""}"><input type="checkbox" data-k="${k}"${c ? " checked" : ""}><span>${esc(t)}</span></label>`
+    }
+
+    function det(id, hd, inner, first) {
+        const o = id in st.open ? st.open[id] : first;
+        return `<details data-id="${id}"${o ? " open" : ""}><summary><div class="hd">${hd}</div></summary><div class="body">${inner}</div></details>`
+    }
+
+    function counts() {
+        let t = 0, n = 0;
+        P.forEach((p, i) => [["r", "read"], ["e", "ex"], ["m", "ms"]].forEach(([c, f]) => p[f].forEach((_, j) => {
+            t++;
+            if (st.done["p" + c + i + "_" + j]) n++
+        })));
+        D.forEach((d, i) => {
+            d.r.forEach((_, j) => {
+                t++;
+                if (st.done["d" + i + "_" + j]) n++
+            });
+            PR[i].forEach(p => {
+                t++;
+                if (st.pdone[p.id]) n++
+            })
+        });
+        return {t, n}
+    }
+
+    function plan() {
+        return P.map((p, i) => {
+            const f = (c, a) => p[a].map((x, j) => chk("p" + c + i + "_" + j, x)).join("");
+            const dn = ["read", "ex", "ms"].reduce((s, a, x) => s + p[a].filter((_, j) => st.done["p" + "rem"[x] + i + "_" + j]).length, 0),
+                tot = p.read.length + p.ex.length + p.ms.length;
+            const pj = st.pj[i] || {};
+            return det("p" + i, `<h2>${esc(p.n)}</h2><span class="mu">${esc(p.w)} &middot; ${dn}/${tot}</span>`,
+                `<div class="nb"><b>Focus:</b> ${esc(p.note)}</div><h3>Learn</h3>${f("r", "read")}<h3>Exercises</h3>${f("e", "ex")}
+ <div class="pj"><b>Build: ${esc(p.t)}</b><h3>Milestones</h3>${f("m", "ms")}
+ <input type="url" data-pj="${i}" data-f="repo" value="${esc(pj.repo)}" placeholder="Repo / demo URL">
+ <textarea rows="2" data-pj="${i}" data-f="notes" placeholder="Metrics, results, lessons...">${esc(pj.notes)}</textarea></div>`, i === 0)
+        }).join("")
+    }
+
+    function dsa() {
+        return D.map((d, i) => {
+            const ps = PR[i], rd = d.r.filter((_, j) => st.done["d" + i + "_" + j]).length,
+                pd = ps.filter(p => st.pdone[p.id]).length;
+            return det("d" + i, `<h2>${esc(d.n)}</h2><span class="mu">${esc(d.w)} &middot; ${rd + pd}/${d.r.length + ps.length}</span>`,
+                `<h3>Concepts</h3>${d.r.map((x, j) => chk("d" + i + "_" + j, x.replace(/^[!~]/, (m) => m === "!" ? "Core: " : "Extra: "))).join("")}
+ <h3>Problems (${pd}/${ps.length}) &mdash; tick when solved, rate 1–5 to feed the log</h3>` + ps.map(p => {
+                    const c = !!st.pdone[p.id], r = st.rating[p.id] || "";
+                    return `<div class="row${c ? " done" : ""}"><input type="checkbox" data-pk="${esc(p.id)}"${c ? " checked" : ""}>
+  <span class="t"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></span><span class="tag">${SRC[p.src] || ""}</span><span class="b ${p.diff}">${BADGE[p.diff] || ""}</span>
+  <span class="rr">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="r${esc(p.id)}" data-rk="${esc(p.id)}" value="${v}"${r == v ? " checked" : ""}>${v}</label>`).join("")}</span></div>`
+                }).join(""), i === 0)
+        }).join("")
+    }
+
+    function stats() {
+        const L = st.log, wk = today(), n = dayN(wk);
+        const mins = L.filter(e => n - dayN(e.d) < 7).reduce((s, e) => s + (+e.m || 0), 0);
+        const days = new Set(L.map(e => dayN(e.d)));
+        let s = 0, c = days.has(n) ? n : n - 1;
+        while (days.has(c)) {
+            s++;
+            c--
+        }
+        return {mins, s}
+    }
+
+    function log() {
+        const L = st.log.slice().sort((a, b) => b.d.localeCompare(a.d) || b.t0 - a.t0), {mins, s} = stats(),
+            n = dayN(today());
+        const due = L.filter(e => !e.rv && +e.c && +e.c <= 3 && n - dayN(e.d) >= 3);
+        return `<div class="card"><h2>Add a session</h2><div class="grid">
+ <div><input type="date" id="ld" value="${today()}"></div>
+ <div><select id="lk">${["DSA", "Maths/Stats", "ML", "Deep learning", "RAG/LLM", "Project", "Reading", "Other"].map(x => `<option>${x}</option>`).join("")}</select></div>
+ <div><input type="number" id="lm" min="0" placeholder="Minutes"></div>
+ <div><select id="lc"><option value="">Confidence</option>${[1, 2, 3, 4, 5].map(v => `<option>${v}</option>`).join("")}</select></div></div>
+ <input type="text" id="lt" placeholder="What did you do? (problem, chapter, experiment)"><textarea id="ln" rows="2" placeholder="What tripped you up? What would you do differently?"></textarea>
+ <p><button data-act="add">Add entry</button></p></div>
+ <div class="card"><div class="stats"><div><b>${L.length}</b><span class="mu">Entries</span></div><div><b>${(mins / 60).toFixed(1)} h</b><span class="mu">Last 7 days</span></div><div><b>${s}</b><span class="mu">Day streak</span></div><div><b>${due.length}</b><span class="mu">Due for revisit</span></div></div></div>
+ ${due.length ? `<div class="card"><h2>Revisit (confidence ≤ 3, 3+ days old)</h2>${due.map(e => `<div class="row"><span class="t">${esc(e.t)}</span><span class="mu">${esc(e.d)}</span><button data-act="rv" data-i="${e.t0}">Reviewed</button></div>`).join("")}</div>` : ""}
+ <div class="card"><h2>History</h2>${L.length ? `<table><thead><tr><th>Date</th><th>Type</th><th>What</th><th>Min</th><th>Conf.</th><th>Notes</th><th></th></tr></thead><tbody>${L.map(e => `<tr><td>${esc(e.d)}</td><td>${esc(e.k)}</td><td>${esc(e.t)}</td><td>${esc(e.m || "")}</td><td>${esc(e.c || "")}</td><td>${esc(e.n)}</td><td><button data-act="del" data-i="${e.t0}">×</button></td></tr>`).join("")}</tbody></table>
+ <p><button data-act="csv">Show CSV</button></p><div id="csv"></div>` : `<p class="mu">Nothing logged yet. Solved problems are added automatically; add study sessions above.</p>`}</div>`
+    }
+
+    function overview() {
+        const {t, n} = counts(), pc = t ? Math.round(n / t * 100) : 0, {mins, s} = stats();
+        return `<div class="card"><h2>Progress</h2><div class="stats"><div><b>${n} / ${t}</b><span class="mu">Items done</span></div><div><b>${pc}%</b><span class="mu">Overall</span></div><div><b>${(mins / 60).toFixed(1)} h</b><span class="mu">Last 7 days</span></div><div><b>${s}</b><span class="mu">Day streak</span></div></div><div class="bar"><i style="width:${pc}%"></i></div></div>
+ <div class="card"><h2>What matters most</h2><ul>
+ <li><b>Ship one project per phase.</b> Each repo should have clear setup instructions, tests, baselines/ablations, and honest limitations. Phases 1, 3, 6, 7, and 8 (statlab, risk-baseline, cxr-audit, RAG eval, and clinical-eval) compound into a cohesive flagship toolkit.</li>
+ <li><b>Evaluation over architecture.</b> Leakage audits, calibration (ECE/Brier), subgroup slicing, drift detection, and RAG groundedness/abstention separate reliable engineering from surface demos.</li>
+ <li><b>DSA is a gate, not the goal.</b> Aim for ~150 deliberate problems with 1–5 confidence ratings and active revisits on low-confidence items rather than grinding 500+ passively.</li>
+ <li><b>Keep the evidence file.</b> Log stars, downloads, citations, talks, open-source PRs, feedback, and referees monthly from Jan 2027 so applications and proposals have concrete proof.</li>
+ <li><b>Weekly rhythm:</b> ~3 concept sessions, ~2 DSA/pattern sessions, ~1 hands-on build session, and a 15-minute Sunday review of the log and due revisits.</li></ul></div>
+ <div class="card"><h2>Data</h2><p class="mu">Progress is stored in this browser only. Export CSV from the Practice Log tab periodically if you want an external backup.</p><button data-act="reset">Reset all progress</button></div>`
+    }
+
+    function render() {
+        document.getElementById("nv").innerHTML = [["plan", "ML Plan"], ["dsa", "Algorithms"], ["log", "Practice Log"], ["overview", "Overview"]].map(([i, l]) => `<button class="tb${st.tab === i ? " on" : ""}" data-tab="${i}">${l}</button>`).join("");
+        document.getElementById("v").innerHTML = {plan, dsa, log, overview}[st.tab]()
+    }
+
+    function syncLog(pid, fn) {
+        const id = "p:" + pid;
+        let e = st.log.find(x => x.id === id);
+        fn(e, id)
+    }
+
+    document.addEventListener("click", e => {
+        const b = e.target.closest("[data-tab],[data-act]");
+        if (!b) return;
+        if (b.dataset.tab) {
+            st.tab = b.dataset.tab;
+            save();
+            render();
+            return
+        }
+        const a = b.dataset.act, i = +b.dataset.i, g = x => document.getElementById(x).value;
+        if (a === "add") {
+            const t = g("lt").trim();
+            if (!t) {
+                document.getElementById("lt").focus();
+                return
+            }
+            st.log.push({
+                id: "m" + Date.now(),
+                t0: Date.now(),
+                d: g("ld") || today(),
+                k: g("lk"),
+                t,
+                m: +g("lm") || 0,
+                c: g("lc"),
+                n: g("ln")
+            })
+        } else if (a === "del") st.log = st.log.filter(x => x.t0 !== i);
+        else if (a === "rv") {
+            const x = st.log.find(x => x.t0 === i);
+            if (x) x.rv = today()
+        } else if (a === "csv") {
+            const q = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+            document.getElementById("csv").innerHTML = '<textarea rows="6" readonly>' + esc(["date,type,what,minutes,confidence,notes"].concat(st.log.map(x => [x.d, x.k, x.t, x.m, x.c, x.n].map(q).join(","))).join("\n")) + "</textarea>";
+            return
+        } else if (a === "reset") {
+            if (confirm("Delete all progress and log entries?")) st = {
+                tab: "overview",
+                done: {},
+                pdone: {},
+                rating: {},
+                pj: {},
+                open: {},
+                log: []
+            }; else return
+        }
+        save();
+        render()
+    });
+    document.addEventListener("change", e => {
+        const el = e.target;
+        if (el.dataset.k !== undefined) {
+            st.done[el.dataset.k] = el.checked
+        } else if (el.dataset.pk !== undefined) {
+            const id = el.dataset.pk;
+            st.pdone[id] = el.checked;
+            const p = PR.flat().find(x => x.id === id), lid = "p:" + id;
+            st.log = st.log.filter(x => x.id !== lid);
+            if (el.checked && p) st.log.push({
+                id: lid,
+                t0: Date.now(),
+                d: today(),
+                k: "DSA",
+                t: p.title + " (" + (SRC[p.src] || "") + ")",
+                m: 0,
+                c: st.rating[id] || "",
+                n: ""
+            })
+        } else if (el.dataset.rk !== undefined) {
+            const id = el.dataset.rk;
+            st.rating[id] = el.value;
+            const x = st.log.find(x => x.id === "p:" + id);
+            if (x) x.c = el.value
+        } else return;
+        save();
+        render()
+    });
+    document.addEventListener("input", e => {
+        const el = e.target;
+        if (el.dataset.pj !== undefined) {
+            const i = el.dataset.pj;
+            st.pj[i] = Object.assign({}, st.pj[i], {[el.dataset.f]: el.value});
+            save()
+        }
+    });
+    document.addEventListener("toggle", e => {
+        const d = e.target;
+        if (d.tagName === "DETAILS" && d.dataset.id) {
+            st.open[d.dataset.id] = d.open;
+            save()
+        }
+    }, true);
+    render();
 </script>
 </body>
 </html>
